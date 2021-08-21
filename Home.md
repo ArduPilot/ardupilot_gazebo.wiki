@@ -19,6 +19,7 @@ This branch `feature/ignition-edifice` of this fork is compatible with Ignition 
 
 ```bash
 git clone https://github.com/srmainwaring/ardupilot_gazebo.git -b feature/ignition-edifice
+cd ardupilot_gazebo
 mkdir build && cd build
 cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo
 make -j4
