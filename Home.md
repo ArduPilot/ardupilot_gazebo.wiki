@@ -41,13 +41,13 @@ export IGN_GAZEBO_SYSTEM_PLUGIN_PATH=/usr/lib/x86_64-linux-gnu/ign-gazebo-5/plug
 ### Run Gazebo
 
 ```bash
-ign gazebo -v 4 iris_arducopter_runway.world
+$ ign gazebo -v 4 iris_arducopter_runway.world
 ```
 
 ### Run ArduPilot SITL
 
 ```bash
-sim_vehicle.py -v ArduCopter -f gazebo-iris --map --console
+$ sim_vehicle.py -v ArduCopter -f gazebo-iris --map --console
 ```
 
 ### Arm and takeoff
