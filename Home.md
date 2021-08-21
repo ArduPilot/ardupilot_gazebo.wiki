@@ -60,3 +60,5 @@ GUIDED> takeoff 5
 
 This image shows the simulation running on an Ubuntu virtual machine hosted on macOS.
 The text overlay is presenting additional OpenGL information used to analyse the hardware acceleration on the VM.
+
+![Quadcopter Takeoff](https://github.com/srmainwaring/ardupilot_gazebo/wiki/images/ign-gazebo_ardupilot_takeoff.png)
