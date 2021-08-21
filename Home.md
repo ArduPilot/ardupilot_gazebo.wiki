@@ -32,10 +32,10 @@ We assume your platform is Ubuntu and the plugin code has been cloned into `$HOM
 Set the ignition environment variables in your `.bashrc` or the terminal used run gazebo:
 
 ```bash
-IGN_CONFIG_PATH=/usr/share/ignition
-IGN_RENDERING_RESOURCE_PATH=/usr/share/ignition/ignition-rendering5
-IGN_GAZEBO_RESOURCE_PATH=$HOME/Code/ardupilot/sim/ardupilot_gazebo/models:$HOME/Code/ardupilot/sim/ardupilot_gazebo/worlds
-IGN_GAZEBO_SYSTEM_PLUGIN_PATH=/usr/lib/x86_64-linux-gnu/ign-gazebo-5/plugins:$HOME/Code/ardupilot/sim/ardupilot_gazebo/build
+export IGN_CONFIG_PATH=/usr/share/ignition
+export IGN_RENDERING_RESOURCE_PATH=/usr/share/ignition/ignition-rendering5
+export IGN_GAZEBO_RESOURCE_PATH=$HOME/Code/ardupilot/sim/ardupilot_gazebo/models:$HOME/Code/ardupilot/sim/ardupilot_gazebo/worlds
+export IGN_GAZEBO_SYSTEM_PLUGIN_PATH=/usr/lib/x86_64-linux-gnu/ign-gazebo-5/plugins:$HOME/Code/ardupilot/sim/ardupilot_gazebo/build
 ```
 
 ### Run Gazebo
