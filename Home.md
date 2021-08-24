@@ -4,6 +4,12 @@ This fork of [`ardupilot_gazebo`](https://github.com/khancyr/ardupilot_gazebo) i
 [@gerkey's port to ignition](https://github.com/gerkey/ardupilot_gazebo)
 and has been updated to support [Ignition Edifice](https://ignitionrobotics.org/docs/edifice).
 
+There are two branches with Ignition support: one uses the
+[ArduPilot SITL-Gazebo](https://ardupilot.org/dev/docs/using-gazebo-simulator-with-sitl.html#using-gazebo-simulator-with-sitl)
+backend with a binary protocol; the second uses the
+[ArduPilot SITL-JSON](https://ardupilot.org/dev/docs/sitl-with-JSON.html)
+backend. The set up for both is similar and described in more detail below.
+
 ## Prerequisites
 
 Ignition Edifice is supported on Ubuntu Bionic and Ubuntu Focal. If you are running Ubuntu as a virtual machine you will need Ubuntu 20.04 (Focal) in order to have the OpenGL support required for the `ogre2` render engine.
@@ -13,9 +19,15 @@ Follow the instructions for a [binary install of ignition edifice](https://ignit
 Set up an [ArduPilot development environment](https://ardupilot.org/dev/index.html). In the following it is assumed that you are able to
 run ArduPilot SITL using the [MAVProxy GCS](https://ardupilot.org/mavproxy/index.html).
 
-## Setup
+## Using the ArduPilot SITL-Gazebo backend
 
-This branch `feature/ignition-edifice` of this fork is compatible with Ignition Edifice. Clone the repo and build with:
+The branch `feature/ignition-edifice` uses the
+[ArduPilot SITL-Gazebo](https://ardupilot.org/dev/docs/using-gazebo-simulator-with-sitl.html#using-gazebo-simulator-with-sitl)
+backend and is compatible with Ignition Edifice.
+
+### Setup
+
+Clone the repo and build with:
 
 ```bash
 git clone https://github.com/srmainwaring/ardupilot_gazebo.git -b feature/ignition-edifice
@@ -25,9 +37,9 @@ cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo
 make -j4
 ```
 
-## Running
+### Running
 
-### Configure the environment
+#### Configure the environment
 
 We assume your platform is Ubuntu and the plugin code has been cloned into `$HOME/Code/ardupilot/sim/ardupilot_gazebo`.
 Set the ignition environment variables in your `.bashrc` or the terminal used run gazebo:
@@ -39,19 +51,19 @@ export IGN_GAZEBO_RESOURCE_PATH=$HOME/Code/ardupilot/sim/ardupilot_gazebo/models
 export IGN_GAZEBO_SYSTEM_PLUGIN_PATH=/usr/lib/x86_64-linux-gnu/ign-gazebo-5/plugins:$HOME/Code/ardupilot/sim/ardupilot_gazebo/build
 ```
 
-### Run Gazebo
+#### Run Gazebo
 
 ```bash
 $ ign gazebo -v 4 iris_arducopter_runway.world
 ```
 
-### Run ArduPilot SITL
+#### Run ArduPilot SITL
 
 ```bash
 $ sim_vehicle.py -v ArduCopter -f gazebo-iris --map --console
 ```
 
-### Arm and takeoff
+#### Arm and takeoff
 
 ```bash
 STABILIZE> mode guided
@@ -63,6 +75,34 @@ This image shows the simulation running on an Ubuntu virtual machine hosted on m
 The text overlay is presenting additional OpenGL information used to analyse the hardware acceleration on the VM.
 
 ![Quadcopter Takeoff](https://github.com/srmainwaring/ardupilot_gazebo/wiki/images/ign-gazebo_ardupilot_takeoff.gif)
+
+
+## Using the ArduPilot SITL-JSON backend
+
+The branch `feature/ignition-edifice_json` uses the
+[ArduPilot SITL-JSON](https://ardupilot.org/dev/docs/sitl-with-JSON.html)
+backend. The procedure to set up and and run the simulation is the same as for the SITL-Gazebo
+backend except for the differences below.  
+
+### Setup
+
+Clone the repo and build with:
+
+```bash
+git clone https://github.com/srmainwaring/ardupilot_gazebo.git -b feature/ignition-edifice_json
+cd ardupilot_gazebo
+mkdir build && cd build
+cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo
+make -j4
+```
+
+### Running
+
+#### Run ArduPilot SITL
+
+```bash
+$ sim_vehicle.py -v ArduCopter -f JSON --add-param-file=$ARDUPILOT_HOME/Tools/autotest/default_params/gazebo-iris.parm --aircraft=iris --map --console
+```
 
 ## Ubuntu Virtual Machines
 
@@ -127,3 +167,4 @@ This is ongoing development work and for those interested in assisting see the o
 ignition-rendering and ignition-gazebo GitHub repo issue and PR lists for work in progress.
 
 As far as I'm aware, there is no native support for Windows at present.
+
