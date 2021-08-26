@@ -74,7 +74,7 @@ GUIDED> takeoff 5
 This image shows the simulation running on an Ubuntu virtual machine hosted on macOS.
 The text overlay is presenting additional OpenGL information used to analyse the hardware acceleration on the VM.
 
-![Quadcopter Takeoff](https://github.com/srmainwaring/ardupilot_gazebo/wiki/images/ign-gazebo_ardupilot_takeoff.gif)
+![Quadcopter Takeoff](images/ign-gazebo_ardupilot_takeoff.gif)
 
 
 ## Using the ArduPilot SITL-JSON backend
@@ -167,4 +167,6 @@ This is ongoing development work and for those interested in assisting see the o
 ignition-rendering and ignition-gazebo GitHub repo issue and PR lists for work in progress.
 
 As far as I'm aware, there is no native support for Windows at present.
+
+![Rover Guided macOS](images/playpen_guided_no_avoid.gif)
 
