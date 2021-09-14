@@ -101,7 +101,7 @@ make -j4
 #### Run ArduPilot SITL
 
 ```bash
-$ sim_vehicle.py -v ArduCopter -f JSON --add-param-file=$ARDUPILOT_HOME/Tools/autotest/default_params/gazebo-iris.parm --aircraft=iris --map --console
+$ sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON --map --console
 ```
 
 ## Ubuntu Virtual Machines
