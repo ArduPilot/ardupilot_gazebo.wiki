@@ -19,9 +19,9 @@ Follow the instructions for a [binary install of ignition edifice](https://ignit
 Set up an [ArduPilot development environment](https://ardupilot.org/dev/index.html). In the following it is assumed that you are able to
 run ArduPilot SITL using the [MAVProxy GCS](https://ardupilot.org/mavproxy/index.html).
 
-## Using the ArduPilot SITL-Gazebo backend
+## Using the ArduPilot SITL-Gazebo backend (legacy API)
 
-The branch `feature/ignition-edifice` uses the
+The branch `feature/ignition-edifice-sitl-gazebo` uses the
 [ArduPilot SITL-Gazebo](https://ardupilot.org/dev/docs/using-gazebo-simulator-with-sitl.html#using-gazebo-simulator-with-sitl)
 backend and is compatible with Ignition Edifice.
 
@@ -30,7 +30,7 @@ backend and is compatible with Ignition Edifice.
 Clone the repo and build with:
 
 ```bash
-git clone https://github.com/srmainwaring/ardupilot_gazebo.git -b feature/ignition-edifice
+git clone https://github.com/srmainwaring/ardupilot_gazebo.git -b feature/ignition-edifice-sitl-gazebo
 cd ardupilot_gazebo
 mkdir build && cd build
 cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo
@@ -79,7 +79,7 @@ The text overlay is presenting additional OpenGL information used to analyse the
 
 ## Using the ArduPilot SITL-JSON backend
 
-The branch `feature/ignition-edifice_json` uses the
+The branch `ignition-edifice` uses the
 [ArduPilot SITL-JSON](https://ardupilot.org/dev/docs/sitl-with-JSON.html)
 backend. The procedure to set up and and run the simulation is the same as for the SITL-Gazebo
 backend except for the differences below.  
@@ -89,7 +89,7 @@ backend except for the differences below.
 Clone the repo and build with:
 
 ```bash
-git clone https://github.com/srmainwaring/ardupilot_gazebo.git -b feature/ignition-edifice_json
+git clone https://github.com/srmainwaring/ardupilot_gazebo.git -b ignition-edifice
 cd ardupilot_gazebo
 mkdir build && cd build
 cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo
