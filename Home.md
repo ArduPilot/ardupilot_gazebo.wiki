@@ -115,5 +115,5 @@ $ sim_vehicle.py -v ArduCopter -f gazebo-iris --map --console
 
 ## Other Platforms
 
-There is experimental support for running the simulation on [other platforms](OtherPlatforms.md).
+There is experimental support for running the simulation on [[other platforms|OtherPlatforms]].
 
