@@ -1,6 +1,6 @@
 # ArduPilot Ignition Gazebo
 
-This fork of [`ardupilot_gazebo`](https://github.com/khancyr/ardupilot_gazebo) incorporates
+This fork of [`ardupilot_gazebo`](https://github.com/ArduPilot/ardupilot_gazebo) incorporates
 [@gerkey's port to ignition](https://github.com/gerkey/ardupilot_gazebo)
 and has been updated to support [Ignition Edifice](https://ignitionrobotics.org/docs/edifice).
 
@@ -32,7 +32,7 @@ backend and is compatible with Ignition Edifice.
 Clone the repo and build with:
 
 ```bash
-git clone https://github.com/srmainwaring/ardupilot_gazebo.git -b ignition-edifice
+git clone https://github.com/ArduPilot/ardupilot_gazebo.git -b ignition-edifice
 cd ardupilot_gazebo
 mkdir build && cd build
 cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo
